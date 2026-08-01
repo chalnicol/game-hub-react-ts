@@ -9,6 +9,7 @@ import {
 	ChevronLeft,
 	MoreHorizontal,
 } from "lucide-react";
+import { cn } from "../lib/utils";
 
 export const GamePage: React.FC = () => {
 	const { id } = useParams<{ id: string }>();
@@ -69,7 +70,10 @@ export const GamePage: React.FC = () => {
 
 	return (
 		<div
-			className={`flex-1 flex flex-col lg:flex-row w-full min-h-[calc(100vh-5rem)] overflow-hidden ${isFullscreen ? "fixed inset-0 z-50 bg-slate-950 min-h-screen" : ""}`}
+			className={cn(
+				"flex-1 flex flex-col lg:flex-row w-full min-h-[calc(100vh-5rem)] overflow-hidden",
+				isFullscreen && "fixed inset-0 z-50 bg-slate-950 min-h-screen",
+			)}
 		>
 			{/* Dynamic Game Container Area */}
 			<div className="flex-1 flex items-center justify-center p-4 lg:p-6 relative overflow-hidden bg-slate-100/50 dark:bg-slate-950/40">
@@ -89,11 +93,12 @@ export const GamePage: React.FC = () => {
 											key={t}
 											onClick={() => setActiveView(t.toLowerCase())}
 											title={`${t.toUpperCase()} View`}
-											className={`p-3 rounded-xl transition-all cursor-pointer flex items-center justify-center group relative ${
+											className={cn(
+												"p-3 rounded-xl transition-all cursor-pointer flex items-center justify-center group relative",
 												isSelected
 													? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30"
-													: "bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 dark:bg-slate-800/50 dark:hover:bg-slate-800 dark:text-slate-400 dark:hover:text-white"
-											}`}
+													: "bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 dark:bg-slate-800/50 dark:hover:bg-slate-800 dark:text-slate-400 dark:hover:text-white",
+											)}
 										>
 											{isMobile ? (
 												<Smartphone className="w-5 h-5" />
@@ -153,11 +158,19 @@ export const GamePage: React.FC = () => {
 
 				{/* Both iframe components are conditionally switched using standard rendering here. */}
 				<div
-					className={`relative w-full h-full flex items-center justify-center pl-0 lg:pl-16 ${isFullscreen ? "w-screen h-screen p-0 pl-0" : ""}`}
+					className={cn(
+						"relative w-full h-full flex items-center justify-center",
+						showDock && "pl-0 lg:pl-16",
+						isFullscreen && "w-screen h-screen p-0 pl-0",
+					)}
 				>
 					{isMobileView ? (
 						<div
-							className={`relative h-[80vh] min-h-[480px] max-h-[650px] lg:max-h-[850px] aspect-[9/19] rounded-[40px] p-3 border-4 flex flex-col shrink-0 transition-colors duration-300 bg-white border-slate-300 shadow-2xl shadow-gray-900/30 dark:shadow-gray-100/20 dark:bg-slate-900 dark:border-slate-700 ${isFullscreen ? "!h-full !max-h-none !aspect-auto !w-full !rounded-none !border-0 !p-0 !shadow-none" : ""}`}
+							className={cn(
+								"relative h-[80vh] min-h-[480px] max-h-[650px] lg:max-h-[850px] aspect-[9/19] rounded-[40px] p-3 border-4 flex flex-col shrink-0 transition-colors duration-300 bg-white border-slate-300 shadow-2xl shadow-gray-900/30 dark:shadow-gray-100/20 dark:bg-slate-900 dark:border-slate-700",
+								isFullscreen &&
+									"!h-full !max-h-none !aspect-auto !w-full !rounded-none !border-0 !p-0 !shadow-none",
+							)}
 						>
 							{!isFullscreen && (
 								<div className="absolute top-4 left-1/2 transform -translate-x-1/2 w-28 h-3.5 rounded-full z-10 flex items-center justify-center transition-colors duration-300 bg-slate-200 dark:bg-slate-950">
@@ -165,7 +178,10 @@ export const GamePage: React.FC = () => {
 								</div>
 							)}
 							<div
-								className={`w-full h-full bg-black rounded-[30px] overflow-hidden relative mt-2 ${isFullscreen ? "!rounded-none !mt-0" : ""}`}
+								className={cn(
+									"w-full h-full bg-black rounded-[30px] overflow-hidden relative mt-2",
+									isFullscreen && "!rounded-none !mt-0",
+								)}
 							>
 								<iframe
 									src={game.path}
@@ -177,7 +193,11 @@ export const GamePage: React.FC = () => {
 						</div>
 					) : (
 						<div
-							className={`relative xl:h-[82vh] xl:max-h-[750px] xl:w-auto xl:max-w-full h-auto w-full aspect-[16/9] max-w-6xl rounded-2xl overflow-hidden shadow-2xl border-4 flex flex-col shrink-0 transition-colors duration-300 bg-white border-slate-300 shadow-gray-900/30 dark:shadow-gray-100/20 dark:bg-slate-900 dark:border-slate-700 ${isFullscreen ? "!h-full !max-h-none !aspect-auto !w-full !rounded-none !border-0 !shadow-none" : ""}`}
+							className={cn(
+								"relative xl:h-[82vh] xl:max-h-[750px] xl:w-auto xl:max-w-full h-auto w-full aspect-[16/9] max-w-6xl rounded-2xl overflow-hidden shadow-2xl border-4 flex flex-col shrink-0 transition-colors duration-300 bg-white border-slate-300 shadow-gray-900/30 dark:shadow-gray-100/20 dark:bg-slate-900 dark:border-slate-700",
+								isFullscreen &&
+									"!h-full !max-h-none !aspect-auto !w-full !rounded-none !border-0 !shadow-none",
+							)}
 						>
 							{!isFullscreen && (
 								<div className="h-10 border-b px-4 flex items-center justify-between shrink-0 transition-colors duration-300 bg-slate-100 border-slate-200 dark:bg-slate-950 dark:border-slate-800">
